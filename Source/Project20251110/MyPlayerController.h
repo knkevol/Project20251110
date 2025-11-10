@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "MyPlayerController.generated.h"
 
+class UInputMappingContext;
 /**
  * 
  */
@@ -13,5 +14,13 @@ UCLASS()
 class PROJECT20251110_API AMyPlayerController : public APlayerController
 {
 	GENERATED_BODY()
+
+public:
+	AMyPlayerController();
+
+	virtual void BeginPlay() override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	TSoftObjectPtr<UInputMappingContext> InputMapping;
 	
 };
