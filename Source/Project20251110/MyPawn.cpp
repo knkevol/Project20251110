@@ -10,6 +10,9 @@
 #include "GameFramework/FloatingPawnMovement.h"
 #include "Kismet/GameplayStatics.h" // GetWorldDeltaSeconds(GetWorld())
 #include "MyActor.h"
+#include "EnhancedInputComponent.h"
+#include "InputAction.h"
+#include "InputActionValue.h"
 
 // Sets default values
 AMyPawn::AMyPawn()
@@ -60,6 +63,18 @@ AMyPawn::AMyPawn()
 	FloatingMovement = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("FloatingMovement"));
 	FloatingMovement->MaxSpeed = 100.0f;
 
+	static ConstructorHelpers::FObjectFinder<UInputAction> IA_FireAsset(TEXT("/Script/EnhancedInput.InputAction'/Game/Blueprints/Input/IA_Fire.IA_Fire'"));
+	if (IA_FireAsset.Succeeded())
+	{
+		IA_Fire = IA_FireAsset.Object;
+	}
+
+	static ConstructorHelpers::FObjectFinder<UInputAction> IA_MovementAsset(TEXT("/Script/EnhancedInput.InputAction'/Game/Blueprints/Input/IA_Movement.IA_Movement'"));
+	if (IA_MovementAsset.Succeeded())
+	{
+		IA_Movement = IA_MovementAsset.Object;
+	}
+
 }
 
 // Called when the game starts or when spawned
@@ -90,9 +105,31 @@ void AMyPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-	PlayerInputComponent->BindAction(TEXT("Fire"), EInputEvent::IE_Pressed, this, &AMyPawn::Fire);
-	PlayerInputComponent->BindAxis(TEXT("Pitch"), this, &AMyPawn::Pitch);
-	PlayerInputComponent->BindAxis(TEXT("Roll"), this, &AMyPawn::Roll);
+	UEnhancedInputComponent* UIC = Cast< UEnhancedInputComponent>(PlayerInputComponent);
+	if (UIC)
+	{
+
+		UIC->BindAction(IA_Fire, ETriggerEvent::Completed, this, &AMyPawn::EnhancedFire);
+		UIC->BindAction(IA_Movement, ETriggerEvent::Triggered, this, &AMyPawn::EnhancedMovement);
+	}
+
+	//PlayerInputComponent->BindAction(TEXT("Fire"), EInputEvent::IE_Pressed, this, &AMyPawn::Fire);
+	//PlayerInputComponent->BindAxis(TEXT("Pitch"), this, &AMyPawn::Pitch);
+	//PlayerInputComponent->BindAxis(TEXT("Roll"), this, &AMyPawn::Roll);
+}
+
+void AMyPawn::EnhancedFire(const FInputActionValue& Value)
+{
+	Fire();
+}
+
+void AMyPawn::EnhancedMovement(const FInputActionValue& Value)
+{
+	FVector2D WantedRotation = Value.Get<FVector2D>();
+	//WantedRotation = WantedRotation * 60.0 * UGameplayStatics::GetWorldDeltaSeconds(GetWorld());
+	//AddActorLocalRotation(FRotator(WantedRotation.X, 0, WantedRotation.Y));
+	Pitch(WantedRotation.Y);
+	Roll(WantedRotation.X);
 }
 
 void AMyPawn::Fire()

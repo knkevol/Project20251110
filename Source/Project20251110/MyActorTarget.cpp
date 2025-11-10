@@ -37,6 +37,7 @@ void AMyActorTarget::Tick(float DeltaTime)
 
 void AMyActorTarget::ProcessTakeDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser)
 {
+	UE_LOG(LogTemp, Warning, TEXT("ProcessTakeDamage"));
 	Destroy();
 }
 

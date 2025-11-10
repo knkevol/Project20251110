@@ -8,27 +8,27 @@
 
 AMyPlayerController::AMyPlayerController()
 {
-	//static ConstructorHelpers::FObjectFinder<UInputMappingContext> IMC_Default(TEXT(""));
-	//if (IMC_Default.Succeeded())
-	//{
-
-	//}
+	static ConstructorHelpers::FObjectFinder<UInputMappingContext> IMC_Default(TEXT("/Script/EnhancedInput.InputMappingContext'/Game/Blueprints/Input/IMC_P38.IMC_P38'"));
+	if (IMC_Default.Succeeded())
+	{
+		InputMapping = IMC_Default.Object;
+	}
 }
 
 void AMyPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 
-	
-
 	if (ULocalPlayer* LocalPlayer = Cast<ULocalPlayer>(Player))
 	{
-		if (UEnhancedInputLocalPlayerSubSystem* InputSystem = LocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubSystem>())
+		if (UEnhancedInputLocalPlayerSubsystem* InputSystem = LocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
 		{
-			if (!InputMapping.IsNull())
-			{
-				InputSystem->AddMappingContext(InputMapping.LoadSynchronous(), 0);
-			}
+			InputSystem->AddMappingContext(InputMapping, 0);
+
+			//if (!InputMapping.IsNull())
+			//{
+			//	InputSystem->AddMappingContext(InputMapping.LoadSynchronous(), 0);
+			//}
 		}
 	}
 	

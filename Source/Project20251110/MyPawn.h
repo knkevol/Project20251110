@@ -12,6 +12,8 @@ class UArrowComponent;
 class UCameraComponent;
 class USpringArmComponent;
 class UFloatingPawnMovement;
+class UInputAction;
+struct FInputActionValue;
 
 
 UCLASS()
@@ -33,6 +35,8 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+	
 
 public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
@@ -57,9 +61,16 @@ public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
 	TObjectPtr<UFloatingPawnMovement> FloatingMovement;
 
+	void EnhancedFire(const FInputActionValue& Value);
+	void EnhancedMovement(const FInputActionValue& Value);
 	void Fire();
-
 	void Pitch(float Value);
 	void Roll(float Value);
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Input")
+	TObjectPtr<class UInputAction> IA_Fire;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Input")
+	TObjectPtr<class UInputAction> IA_Movement;
 	
 };
