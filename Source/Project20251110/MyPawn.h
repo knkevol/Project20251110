@@ -36,25 +36,30 @@ public:
 
 public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UBoxComponent* Box;
+	TObjectPtr<UBoxComponent> Box;
 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UStaticMeshComponent* Body;
+	TObjectPtr<UStaticMeshComponent> Body;
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UStaticMeshComponent* Left;
+	TObjectPtr<UStaticMeshComponent> Left;
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UStaticMeshComponent* Right;
+	TObjectPtr<UStaticMeshComponent> Right;
 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UArrowComponent* Arrow;
+	TObjectPtr<UArrowComponent> Arrow;
+	
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
+	TObjectPtr<USpringArmComponent> SpringArm;
 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	USpringArmComponent* SpringArm;
+	TObjectPtr<UCameraComponent> Camera;
 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UCameraComponent* Camera;
+	TObjectPtr<UFloatingPawnMovement> FloatingMovement;
 
-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UFloatingPawnMovement* Movement;
+	void Fire();
+
+	void Pitch(float Value);
+	void Roll(float Value);
 	
 };

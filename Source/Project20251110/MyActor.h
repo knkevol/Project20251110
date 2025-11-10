@@ -29,12 +29,14 @@ public:
 
 public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UStaticMeshComponent* Rocket;
+	TObjectPtr<UStaticMeshComponent> Rocket;
 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UBoxComponent* Box;
+	TObjectPtr<UBoxComponent> Box;
 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "Practice")
-	UProjectileMovementComponent* Movement;
+	TObjectPtr<UProjectileMovementComponent> Movement;
 
+	UFUNCTION()
+	void ProcessActorBeginOverlap(AActor* OverlappedActor, AActor* OtherActor);
 };

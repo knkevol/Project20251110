@@ -5,6 +5,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/BoxComponent.h"
 #include "GameFrameWork/ProjectileMovementComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 AMyActor::AMyActor()
@@ -29,6 +30,7 @@ AMyActor::AMyActor()
 	Movement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("Movement"));
 	Movement->InitialSpeed = 1000.0f;
 	Movement->MaxSpeed = 1000.0f;
+	Movement->ProjectileGravityScale = 0;
 
 }
 
@@ -36,6 +38,10 @@ AMyActor::AMyActor()
 void AMyActor::BeginPlay()
 {
 	Super::BeginPlay();
+
+	SetLifeSpan(3.0f);
+	
+	OnActorBeginOverlap.AddDynamic(this, &AMyActor::ProcessActorBeginOverlap);
 	
 }
 
@@ -44,10 +50,12 @@ void AMyActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (DeltaTime > 3)
-	{
-		Destroy();
-	}
+}
 
+void AMyActor::ProcessActorBeginOverlap(AActor* OverlappedActor, AActor* OtherActor)
+{
+	UE_LOG(LogTemp, Warning, TEXT("BeginOverlap"));
+	UGameplayStatics::ApplyDamage(OtherActor, 10.0f, UGameplayStatics::GetPlayerController(GetWorld(), 0), this, nullptr);
+	
 }
 

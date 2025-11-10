@@ -10,6 +10,7 @@ AMyGameModeBase::AMyGameModeBase()
 	DefaultPawnClass = AMyPawn::StaticClass();
 	PlayerControllerClass = AMyPlayerController::StaticClass();
 
+	UE_LOG(LogTemp, Warning, TEXT("Hello World %d, %s"), 1, TEXT("QWER"));
 }
 
 AMyGameModeBase::~AMyGameModeBase()

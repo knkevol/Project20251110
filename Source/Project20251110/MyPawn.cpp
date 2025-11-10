@@ -8,6 +8,8 @@
 #include "Components/ArrowComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/FloatingPawnMovement.h"
+#include "Kismet/GameplayStatics.h" // GetWorldDeltaSeconds(GetWorld())
+#include "MyActor.h"
 
 // Sets default values
 AMyPawn::AMyPawn()
@@ -44,6 +46,8 @@ AMyPawn::AMyPawn()
 	SpringArm->SetupAttachment(RootComponent);
 	SpringArm->TargetArmLength = 150.0f;
 	SpringArm->SocketOffset = FVector(0, 0, 50.0f);
+	SpringArm->bEnableCameraLag = true;
+	SpringArm->bEnableCameraRotationLag = true;
 	SpringArm->bDoCollisionTest = false;
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
@@ -53,8 +57,8 @@ AMyPawn::AMyPawn()
 	Arrow->SetupAttachment(RootComponent);
 	Arrow->SetRelativeLocation(FVector(70.0f, 0, 0));
 
-	//Movement = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("Movement"));
-	//Movement->MaxSpeed = 2000.0f;
+	FloatingMovement = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("FloatingMovement"));
+	FloatingMovement->MaxSpeed = 100.0f;
 
 }
 
@@ -62,7 +66,7 @@ AMyPawn::AMyPawn()
 void AMyPawn::BeginPlay()
 {
 	Super::BeginPlay();
-
+	
 	
 	
 }
@@ -86,5 +90,23 @@ void AMyPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+	PlayerInputComponent->BindAction(TEXT("Fire"), EInputEvent::IE_Pressed, this, &AMyPawn::Fire);
+	PlayerInputComponent->BindAxis(TEXT("Pitch"), this, &AMyPawn::Pitch);
+	PlayerInputComponent->BindAxis(TEXT("Roll"), this, &AMyPawn::Roll);
+}
+
+void AMyPawn::Fire()
+{
+	GetWorld()->SpawnActor<AMyActor>(AMyActor::StaticClass(), Arrow->K2_GetComponentToWorld());
+}
+
+void AMyPawn::Pitch(float Value)
+{
+	AddActorLocalRotation(FRotator(Value * 60.0 * UGameplayStatics::GetWorldDeltaSeconds(GetWorld()), 0, 0));
+}
+
+void AMyPawn::Roll(float Value)
+{
+	AddActorLocalRotation(FRotator(0, 0, Value * 60.0 * UGameplayStatics::GetWorldDeltaSeconds(GetWorld())));
 }
 
